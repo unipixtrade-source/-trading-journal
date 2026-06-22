@@ -46,13 +46,13 @@ header .btn { background: #2563eb; }
 }
 .stat {
   background: #fff;
-  padding: 16px;
+  padding: 10px;
   border-radius: 8px;
   text-align: center;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
-.stat span { display: block; font-size: 12px; color: #6b7280; margin-bottom: 4px; }
-.stat strong { font-size: 20px; }
+.stat span { display: block; font-size: 11px; color: #6b7280; margin-bottom: 2px; }
+.stat strong { font-size: 16px; }
 .stat.win strong { color: #16a34a; }
 .stat.loss strong { color: #dc2626; }
 table {
@@ -90,19 +90,19 @@ td.actions form { display: inline; }
 
 .trade-form {
   background: #fff;
-  padding: 24px;
+  padding: 16px;
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
   max-width: 600px;
 }
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; color: #374151; }
+.form-group { margin-bottom: 10px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 2px; color: #374151; }
 .form-group input, .form-group select, .form-group textarea {
   width: 100%;
-  padding: 10px 12px;
+  padding: 6px 10px;
   border: 1px solid #d1d5db;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 13px;
 }
 .form-group textarea { resize: vertical; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -113,7 +113,7 @@ td.checks { white-space: nowrap; }
 .check.yes { background: #dcfce7; color: #16a34a; }
 .check.no { background: #f3f4f6; color: #9ca3af; }
 
-.checklist { margin-bottom: 16px; }
-.checklist-label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #374151; }
-.check-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; cursor: pointer; }
-.check-item input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; }
+.checklist { margin-bottom: 10px; }
+.checklist-label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #374151; }
+.check-item { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 13px; cursor: pointer; }
+.check-item input[type="checkbox"] { width: 14px; height: 14px; cursor: pointer; }
