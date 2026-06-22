@@ -63,7 +63,7 @@ table {
   overflow: hidden;
   box-shadow: 0 1px 3px rgba(0,0,0,0.1);
 }
-th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 14px; }
+th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid #e5e7eb; font-size: 13px; }
 th { background: #f9fafb; font-weight: 600; color: #6b7280; font-size: 12px; text-transform: uppercase; }
 td.symbol { font-weight: 600; }
 td.long { color: #16a34a; }
