@@ -55,8 +55,9 @@ function sanitize(data) {
     }
   }
   if (data.entryDate) {
-    data.date = new Date(data.entryDate);
+    data.date = new Date(`${data.entryDate}T${data.entryTime || '00:00'}`);
     delete data.entryDate;
+    delete data.entryTime;
   }
   return data;
 }

@@ -13,9 +13,15 @@
   </header>
 
   <form action="<%= trade ? '/' + trade.id + '?_method=PUT' : '/' %>" method="POST" class="trade-form">
-    <div class="form-group">
-      <label for="entryDate">Date & Time</label>
-      <input type="datetime-local" id="entryDate" name="entryDate" value="<%= trade ? new Date(trade.date).toISOString().slice(0, 16) : '' %>" required>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="entryDate">Date</label>
+        <input type="date" id="entryDate" name="entryDate" value="<%= trade ? new Date(trade.date).toISOString().slice(0, 10) : '' %>" required>
+      </div>
+      <div class="form-group">
+        <label for="entryTime">Time</label>
+        <input type="time" id="entryTime" name="entryTime" value="<%= trade ? new Date(trade.date).toISOString().slice(11, 16) : '' %>" required>
+      </div>
     </div>
 
     <div class="form-group">
