@@ -89,7 +89,7 @@
       <% } %>
       <% trades.forEach(t => { %>
         <tr>
-          <td><%= new Date(t.date).toLocaleString() %></td>
+          <td><%= new Date(t.date).toLocaleDateString() %> <%= new Date(t.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) %></td>
           <td class="symbol"><%= t.symbol.toUpperCase() %></td>
           <td class="<%= t.direction %>"><%= t.direction %></td>
           <td class="strategy"><%= t.strategy || '-' %></td>
