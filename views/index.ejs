@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Journal</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Trading Journal</h1>
+    <a href="/add" class="btn">+ New Trade</a>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><span>Total Trades</span><strong><%= stats.totalTrades %></strong></div>
+    <div class="stat win"><span>Wins</span><strong><%= stats.wins %></strong></div>
+    <div class="stat loss"><span>Losses</span><strong><%= stats.losses %></strong></div>
+    <div class="stat"><span>Win Rate</span><strong><%= stats.winRate %>%</strong></div>
+    <div class="stat <%= stats.totalPnl >= 0 ? 'win' : 'loss' %>"><span>Total P&L</span><strong><%= stats.totalPnl %></strong></div>
+    <div class="stat <%= stats.avgPnl >= 0 ? 'win' : 'loss' %>"><span>Avg P&L</span><strong><%= stats.avgPnl %></strong></div>
+  </section>
+
+  <div class="filter-bar">
+    <form action="/" method="GET">
+      <label for="month">Filter by month:</label>
+      <select name="month" id="month" onchange="this.form.submit()">
+        <option value="">All months</option>
+        <% monthList.forEach(m => { %>
+          <option value="<%= m.key %>" <%= selectedMonth === m.key ? 'selected' : '' %>><%= m.label %></option>
+        <% }) %>
+      </select>
+      <% if (selectedMonth) { %>
+        <a href="/" class="btn-sm">Clear</a>
+      <% } %>
+    </form>
+  </div>
+
+  <% if (months.length > 0) { %>
+  <section class="monthly">
+    <h2>Monthly Overview</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Month</th>
+          <th>Trades</th>
+          <th>Wins</th>
+          <th>Losses</th>
+          <th>Win Rate</th>
+          <th>P&L</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% months.forEach(m => { %>
+          <tr class="month-row" onclick="window.location='/?month=<%= m.key %>'">
+            <td><strong><%= m.label %></strong></td>
+            <td><%= m.total %></td>
+            <td class="win"><%= m.wins %></td>
+            <td class="loss"><%= m.losses %></td>
+            <td><%= m.winRate %>%</td>
+            <td class="<%= parseFloat(m.totalPnl) >= 0 ? 'win' : 'loss' %>"><%= m.totalPnl %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+  <% } %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Symbol</th>
+        <th>Direction</th>
+        <th>Strategy</th>
+        <th>Grade</th>
+        <th>Entry</th>
+        <th>Exit</th>
+        <th>Size</th>
+        <th>P&L</th>
+        <th>Checklist</th>
+        <th>Notes</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (trades.length === 0) { %>
+        <tr><td colspan="12" class="empty">No trades yet. <a href="/add">Add your first trade</a></td></tr>
+      <% } %>
+      <% trades.forEach(t => { %>
+        <tr>
+          <td><%= new Date(t.date).toLocaleDateString() %></td>
+          <td class="symbol"><%= t.symbol.toUpperCase() %></td>
+          <td class="<%= t.direction %>"><%= t.direction %></td>
+          <td class="strategy"><%= t.strategy || '-' %></td>
+          <td class="grade"><%= t.grade || '-' %></td>
+          <td><%= parseFloat(t.entry).toFixed(2) %></td>
+          <td><%= parseFloat(t.exit).toFixed(2) %></td>
+          <td><%= t.size %></td>
+          <td class="<%= parseFloat(t.pnl) >= 0 ? 'win' : 'loss' %>"><%= parseFloat(t.pnl).toFixed(2) %></td>
+          <td class="checks">
+            <span class="check <%= t.checkDR ? 'yes' : 'no' %>">DR</span>
+            <span class="check <%= t.checkPOI ? 'yes' : 'no' %>">POI</span>
+            <span class="check <%= t.checkSL ? 'yes' : 'no' %>">SL</span>
+            <span class="check <%= t.checkRR ? 'yes' : 'no' %>">RR</span>
+          </td>
+          <td class="notes" title="<%= t.notes ? t.notes : '' %>"><%= t.notes ? t.notes.slice(0, 60) : '' %></td>
+          <td class="actions">
+            <a href="/edit/<%= t.id %>" class="btn-sm">Edit</a>
+            <form action="/<%= t.id %>?_method=DELETE" method="POST" style="display:inline">
+              <button type="submit" class="btn-sm danger" onclick="return confirm('Delete this trade?')">Del</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</body>
+</html>

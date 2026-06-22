@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= trade ? 'Edit' : 'Add' %> Trade</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1><%= trade ? 'Edit Trade' : 'New Trade' %></h1>
+    <a href="/" class="btn">Back</a>
+  </header>
+
+  <form action="<%= trade ? '/' + trade.id + '?_method=PUT' : '/' %>" method="POST" class="trade-form">
+    <div class="form-group">
+      <label for="symbol">Symbol</label>
+      <input type="text" id="symbol" name="symbol" value="<%= trade ? trade.symbol : '' %>" required>
+    </div>
+
+    <div class="form-group">
+      <label for="direction">Direction</label>
+      <select id="direction" name="direction" required>
+        <option value="long" <%= trade && trade.direction === 'long' ? 'selected' : '' %>>Long</option>
+        <option value="short" <%= trade && trade.direction === 'short' ? 'selected' : '' %>>Short</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="strategy">Strategy</label>
+      <input type="text" id="strategy" name="strategy" value="<%= trade ? trade.strategy : '' %>" placeholder="e.g. Breakout, Trend Following">
+    </div>
+
+    <div class="form-group">
+      <label for="grade">Grade</label>
+      <select id="grade" name="grade">
+        <option value="">Select grade</option>
+        <option value="A+" <%= trade && trade.grade === 'A+' ? 'selected' : '' %>>A+</option>
+        <option value="B+" <%= trade && trade.grade === 'B+' ? 'selected' : '' %>>B+</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="entry">Entry Price</label>
+        <input type="number" step="0.00001" id="entry" name="entry" value="<%= trade ? trade.entry : '' %>" required>
+      </div>
+      <div class="form-group">
+        <label for="exit">Exit Price</label>
+        <input type="number" step="0.00001" id="exit" name="exit" value="<%= trade ? trade.exit : '' %>" required>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="size">Size (units)</label>
+        <input type="number" step="any" id="size" name="size" value="<%= trade ? trade.size : '' %>" required>
+      </div>
+      <div class="form-group">
+        <label for="pnl">P&L</label>
+        <input type="number" step="0.01" id="pnl" name="pnl" value="<%= trade ? trade.pnl : '' %>" required>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="4"><%= trade ? trade.notes : '' %></textarea>
+    </div>
+
+    <div class="checklist">
+      <label class="checklist-label">Trade Checklist</label>
+      <label class="check-item">
+        <input type="hidden" name="checkDR" value="false">
+        <input type="checkbox" name="checkDR" value="true" <%= trade && trade.checkDR ? 'checked' : '' %>>
+        1. I have identify DR
+      </label>
+      <label class="check-item">
+        <input type="hidden" name="checkPOI" value="false">
+        <input type="checkbox" name="checkPOI" value="true" <%= trade && trade.checkPOI ? 'checked' : '' %>>
+        2. My entry is valid POI
+      </label>
+      <label class="check-item">
+        <input type="hidden" name="checkSL" value="false">
+        <input type="checkbox" name="checkSL" value="true" <%= trade && trade.checkSL ? 'checked' : '' %>>
+        3. SL is beyond structure
+      </label>
+      <label class="check-item">
+        <input type="hidden" name="checkRR" value="false">
+        <input type="checkbox" name="checkRR" value="true" <%= trade && trade.checkRR ? 'checked' : '' %>>
+        4. RR is minimum 1:2
+      </label>
+    </div>
+
+    <button type="submit" class="btn"><%= trade ? 'Update' : 'Save' %> Trade</button>
+  </form>
+</body>
+</html>
