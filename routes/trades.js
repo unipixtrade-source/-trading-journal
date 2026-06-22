@@ -54,6 +54,10 @@ function sanitize(data) {
       data[key] = data[key] === 'true';
     }
   }
+  if (data.entryDate) {
+    data.date = new Date(data.entryDate);
+    delete data.entryDate;
+  }
   return data;
 }
 

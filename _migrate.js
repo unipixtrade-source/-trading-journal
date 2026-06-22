@@ -4,6 +4,13 @@ const path = require('path');
 const db = require('./db');
 
 async function migrate() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    console.error('MONGODB_URI environment variable is required');
+    process.exit(1);
+  }
+  await db.connect(uri);
+
   const filePath = path.join(__dirname, 'data', 'trades.json');
   if (!fs.existsSync(filePath)) {
     console.log('No trades.json found, nothing to migrate');

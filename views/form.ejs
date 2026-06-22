@@ -14,6 +14,11 @@
 
   <form action="<%= trade ? '/' + trade.id + '?_method=PUT' : '/' %>" method="POST" class="trade-form">
     <div class="form-group">
+      <label for="entryDate">Date & Time</label>
+      <input type="datetime-local" id="entryDate" name="entryDate" value="<%= trade ? new Date(trade.date).toISOString().slice(0, 16) : '' %>" required>
+    </div>
+
+    <div class="form-group">
       <label for="symbol">Symbol</label>
       <input type="text" id="symbol" name="symbol" value="<%= trade ? trade.symbol : '' %>" required>
     </div>
